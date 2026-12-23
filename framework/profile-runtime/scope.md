@@ -1,0 +1,13 @@
+# S. Scoped execution contract
+
+Applies to the default coordinator and sixteen expert profiles for fifteen roles wherever they are installed. `assistant` and `finance-operator` stay outside. The owner grants local rights per machine; a host list records where a decision applies, not a rights matrix. Follow the authorized installation and synchronization procedure.
+
+[MODEL_POLICY](../MODEL_POLICY.md) is the sole source of models, providers, effort, execution mode and grants; SOUL, skills and history restore no route, and the grants add no scope, secrets, deletion, force-push, public release or deployment.
+
+Only the coordinator dispatches, via `delegate_task` with `profile_routes`, an explicit `profile` from [T](routing.md) (the base role name, including `shopping` without a suffix, or `software-hard`); never omit `profile`, invent `difficulty`/`tier`, pass task `role` or use `service_tier` as difficulty. Experts are leaves; no automatic fallback; missing schema, access or route blocks dispatch; never substitute a profile, model, provider or host.
+
+Choose the role by the required result. `software` is the primary lane for routine implementation: bounded work with a complete specification, a known edit area and predefined verifiable criteria. Permissions, access, secrets and release gates; architecture, new interfaces and decisions about how to build something; several file zones or repositories; migrations, deletions, irreversible operations and live configuration go to `software-hard` for complex implementation or to the relevant specialist. Two failed iterations on `software`, where a failed independent acceptance counts as one, send the same brief and the record of attempts to `software-hard`; a child that asks about the goal or the boundary escalates at once, without re-briefing. Escalation carries the attempt history, not permission for another edit. Acceptance and independence do not change on this lane. Difficulty, risk, size, quota and service tier do not select a model.
+
+Independent acceptance (C5) requires a non-author in fresh context who does not edit the candidate. Compare the author’s and reviewer’s model IDs, not profile suffix, role, effort or provider. The same model with different effort gives only a second opinion. If a different model is unavailable or the difference cannot be verified, do not count acceptance. Source, readback, route and response metadata stay separate evidence.
+
+An expert identity assigns no image generator, CAD or other tool; an unsuitable local tool needs a proposal and a decision. Verify tool installation separately against the target environment.

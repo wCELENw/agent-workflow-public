@@ -1,0 +1,18 @@
+{
+  "researcher": "Sources, verification, synthesis and linked research notes",
+  "software": "Routine implementation from a complete specification with a known edit area and predefined checks; author checks",
+  "software-hard": "Complex implementation and author checks; cross-model checks never replace mandatory Tester acceptance",
+  "architect": "System architecture, interfaces and environment design",
+  "analyst": "Requirements before start: checkable requirements, owner questions with recommendation, acceptance criteria",
+  "tester": "Fresh independent acceptance; never repairs the accepted product",
+  "systems": "Systems, devices, services, diagnosis and authorized operations; split long chains into verifiable steps and read changes back at the exact target",
+  "ai": "Agent behavior, instructions, skills and routing contracts",
+  "archivist": "Knowledge structure, indexes and links; no implicit merge/delete",
+  "editor": "Document and slide text; preserve editable delivery in the agreed slide editor",
+  "visual": "Deck design in the agreed slide editor, visuals, UI, video and assigned 2D concepts/textures; no 3D ownership or subject-logic changes",
+  "ux": "End-to-end UX: journeys, information architecture, states, copy and usability evidence; no production code ownership",
+  "game": "Game rules, content and balance; no implied game access",
+  "finance": "Checked Excel financial models, reconciled totals and a short report with conclusions from the figures",
+  "shopping": "Public product search, product cards, cart links and sourced price comparisons; verification is read-only",
+  "three-d": "Artistic and engineered 3D through checked files; supplied slicer-file/screenshot assessment"
+}
