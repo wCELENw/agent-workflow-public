@@ -1,0 +1,267 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Hermes: задача, проверка, возврат",
+    "output": "process.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/wCELENw/agent-workflow-public",
+      "revision": "16ef96c9430e9e379fc23876efcbe66801428cd4",
+      "link_mode": "local-only"
+    },
+    "locale": "ru"
+  },
+  "lanes": [
+    {
+      "id": "plan",
+      "label": "Согласование и маршрут"
+    },
+    {
+      "id": "work",
+      "label": "Исполнение и контроль"
+    },
+    {
+      "id": "finish",
+      "label": "Итог или остановка"
+    }
+  ],
+  "mainPath": [
+    "approve",
+    "route",
+    "author",
+    "gate",
+    "integrate",
+    "done"
+  ],
+  "nodes": [
+    {
+      "id": "approve",
+      "lane": "plan",
+      "col": 0,
+      "type": "security",
+      "label": "Согласование",
+      "sublabel": "Результат, права, критерии",
+      "width": 170,
+      "height": 72,
+      "sources": [
+        {
+          "path": "framework/profile-runtime/common.md"
+        }
+      ]
+    },
+    {
+      "id": "route",
+      "lane": "plan",
+      "col": 2,
+      "type": "backend",
+      "label": "Выбор профиля",
+      "sublabel": "По результату задачи",
+      "width": 170,
+      "height": 72,
+      "sources": [
+        {
+          "path": "framework/profile-runtime/default.md"
+        }
+      ]
+    },
+    {
+      "id": "author",
+      "lane": "work",
+      "col": 2,
+      "type": "backend",
+      "label": "Автор",
+      "sublabel": "Артефакт и проверки",
+      "width": 170,
+      "height": 72,
+      "sources": [
+        {
+          "path": "framework/profile-runtime/common.md"
+        }
+      ]
+    },
+    {
+      "id": "gate",
+      "lane": "work",
+      "col": 3,
+      "type": "security",
+      "label": "Нужен Tester?",
+      "sublabel": "Сложность / риск / права / gate",
+      "width": 170,
+      "height": 72,
+      "sources": [
+        {
+          "path": "framework/profile-runtime/default.md"
+        }
+      ]
+    },
+    {
+      "id": "review",
+      "lane": "work",
+      "col": 4,
+      "type": "security",
+      "label": "Свежий Tester",
+      "sublabel": "Не исправляет продукт",
+      "width": 170,
+      "height": 72,
+      "sources": [
+        {
+          "path": "framework/profile-runtime/common.md"
+        }
+      ]
+    },
+    {
+      "id": "integrate",
+      "lane": "finish",
+      "col": 3,
+      "type": "backend",
+      "label": "Координатор",
+      "sublabel": "Весь diff и проверки",
+      "width": 170,
+      "height": 72,
+      "sources": [
+        {
+          "path": "framework/profile-runtime/default.md"
+        }
+      ]
+    },
+    {
+      "id": "done",
+      "lane": "finish",
+      "col": 4,
+      "type": "frontend",
+      "label": "Итог",
+      "sublabel": "Результат и ограничения",
+      "width": 170,
+      "height": 72,
+      "sources": [
+        {
+          "path": "framework/profile-runtime/default.md"
+        }
+      ]
+    },
+    {
+      "id": "review-stop",
+      "lane": "finish",
+      "col": 5,
+      "type": "security",
+      "label": "Остановка проверки",
+      "sublabel": "Решение координатора",
+      "width": 170,
+      "height": 72,
+      "sources": [
+        {
+          "path": "framework/profile-runtime/roles/tester.md"
+        }
+      ]
+    },
+    {
+      "id": "stop",
+      "lane": "finish",
+      "col": 1,
+      "type": "security",
+      "label": "Остановка",
+      "sublabel": "Блокер; без fallback",
+      "width": 170,
+      "height": 72,
+      "sources": [
+        {
+          "path": "framework/profile-runtime/scope.md"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "approved",
+      "to": "route",
+      "label": "Утверждено",
+      "from": "approve"
+    },
+    {
+      "id": "dispatch",
+      "to": "author",
+      "label": "Новый исполнитель",
+      "from": "route"
+    },
+    {
+      "id": "author-check",
+      "to": "gate",
+      "label": "Готово",
+      "from": "author"
+    },
+    {
+      "id": "required",
+      "to": "review",
+      "label": "Да",
+      "from": "gate"
+    },
+    {
+      "id": "not-required",
+      "to": "integrate",
+      "label": "Нет",
+      "from": "gate"
+    },
+    {
+      "id": "pass",
+      "to": "integrate",
+      "label": "Pass",
+      "from": "review"
+    },
+    {
+      "id": "finish",
+      "to": "done",
+      "label": "Принято",
+      "from": "integrate"
+    },
+    {
+      "id": "blocked",
+      "to": "stop",
+      "label": "Blocked",
+      "from": "author"
+    },
+    {
+      "id": "review-blocked",
+      "to": "review-stop",
+      "label": "blocked или лимит",
+      "from": "review"
+    },
+    {
+      "id": "correction",
+      "to": "author",
+      "label": "Возврат разрешён",
+      "from": "review"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Бриф и исполнение",
+      "items": [
+        "Координатор выбирает явный profile по требуемому результату: 15 ролей, 16 экспертных профилей.",
+        "В брифе указывают критерии, полные правила, точную версию, разрешённые данные, файлы и проверки.",
+        "Эксперт запрашивает помощь через координатора и сам проверяет результат."
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Приёмка и исправление",
+      "items": [
+        "Простую ограниченную правку низкого риска без обязательной независимой проверки принимает координатор.",
+        "Свежий tester на другой модели обязателен при сложной логике, среднем или высоком риске, изменении прав, защиты, секретов или маршрутов, необратимых операциях, спорном слиянии, по правилам проекта или прямому запросу.",
+        "changes_required: координатор возвращает все блокеры вместе один раз. Второй возврат — только за блокер класса 1–4, внесённый исправлением или впервые выявленный после первого отчёта. Третьего возврата нет.",
+        "Без права на возврат: при выполненном стоп-условии и отсутствии блокеров — pass, в том числе с долгом; иначе остановка. blocked: данных недостаточно для вердикта, блокер не доказан."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Что не следует из pass",
+      "items": [
+        "Приёмка не доказывает установку и работу системы.",
+        "Приёмка не даёт права на выпуск. Для commit и push нужны соответствующие полномочия. Запреты задачи сохраняют силу.",
+        "В примере finance и shopping не делают commit и push. Для публикации нужна явная команда владельца. Force-push в main запрещён.",
+        "Если маршрут недоступен, координатор останавливает запуск без автоматической замены."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,271 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Как обновить правила Hermes на двух машинах",
+    "subtitle": "Пример настройки. На каждой машине свой клон, свои ссылки и свой каталог навыков.",
+    "output": "sync-topology.html",
+    "quality_profile": "showcase",
+    "viewBox": [
+      1080,
+      660
+    ],
+    "legend": {
+      "mode": "auto"
+    },
+    "repository": {
+      "url": "https://github.com/wCELENw/agent-workflow-public",
+      "revision": "16ef96c9430e9e379fc23876efcbe66801428cd4",
+      "link_mode": "local-only"
+    },
+    "locale": "ru"
+  },
+  "components": [
+    {
+      "id": "origin",
+      "type": "cloud",
+      "label": "Общий репозиторий Git",
+      "sublabel": "Правила, роли и общие навыки",
+      "pos": [
+        408,
+        24
+      ],
+      "size": [
+        264,
+        68
+      ],
+      "sources": [
+        {
+          "path": "framework/profile-runtime"
+        },
+        {
+          "path": "skills"
+        }
+      ]
+    },
+    {
+      "id": "a-clone",
+      "type": "database",
+      "label": "Локальный клон",
+      "sublabel": "Файлы из репозитория",
+      "pos": [
+        165,
+        188
+      ],
+      "size": [
+        210,
+        70
+      ]
+    },
+    {
+      "id": "a-soul",
+      "type": "security",
+      "label": "Ссылка SOUL.md",
+      "sublabel": "Правила профиля",
+      "pos": [
+        44,
+        344
+      ],
+      "size": [
+        196,
+        70
+      ]
+    },
+    {
+      "id": "a-skills",
+      "type": "backend",
+      "label": "skills.external_dirs",
+      "sublabel": "Каталог навыков",
+      "pos": [
+        300,
+        344
+      ],
+      "size": [
+        196,
+        70
+      ]
+    },
+    {
+      "id": "a-session",
+      "type": "frontend",
+      "label": "Новая сессия Hermes",
+      "sublabel": "Читает правила и ищет навыки",
+      "pos": [
+        142,
+        504
+      ],
+      "size": [
+        256,
+        70
+      ]
+    },
+    {
+      "id": "b-clone",
+      "type": "database",
+      "label": "Локальный клон",
+      "sublabel": "Файлы из репозитория",
+      "pos": [
+        705,
+        188
+      ],
+      "size": [
+        210,
+        70
+      ]
+    },
+    {
+      "id": "b-soul",
+      "type": "security",
+      "label": "Ссылка SOUL.md",
+      "sublabel": "Правила профиля",
+      "pos": [
+        584,
+        344
+      ],
+      "size": [
+        196,
+        70
+      ]
+    },
+    {
+      "id": "b-skills",
+      "type": "backend",
+      "label": "skills.external_dirs",
+      "sublabel": "Каталог навыков",
+      "pos": [
+        840,
+        344
+      ],
+      "size": [
+        196,
+        70
+      ]
+    },
+    {
+      "id": "b-session",
+      "type": "frontend",
+      "label": "Новая сессия Hermes",
+      "sublabel": "Читает правила и ищет навыки",
+      "pos": [
+        682,
+        504
+      ],
+      "size": [
+        256,
+        70
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Машина A",
+      "wraps": [
+        "a-clone",
+        "a-soul",
+        "a-skills",
+        "a-session"
+      ],
+      "pad": 24
+    },
+    {
+      "kind": "region",
+      "label": "Машина B",
+      "wraps": [
+        "b-clone",
+        "b-soul",
+        "b-skills",
+        "b-session"
+      ],
+      "pad": 24
+    }
+  ],
+  "connections": [
+    {
+      "id": "a-origin-clone",
+      "from": "origin",
+      "to": "a-clone",
+      "label": "git pull"
+    },
+    {
+      "id": "a-clone-soul",
+      "from": "a-clone",
+      "to": "a-soul",
+      "label": "Профиль"
+    },
+    {
+      "id": "a-clone-skills",
+      "from": "a-clone",
+      "to": "a-skills",
+      "label": "skills/"
+    },
+    {
+      "id": "a-soul-session",
+      "from": "a-soul",
+      "to": "a-session",
+      "label": "Правила"
+    },
+    {
+      "id": "a-skills-session",
+      "from": "a-skills",
+      "to": "a-session",
+      "label": "Навыки"
+    },
+    {
+      "id": "b-origin-clone",
+      "from": "origin",
+      "to": "b-clone",
+      "label": "git pull"
+    },
+    {
+      "id": "b-clone-soul",
+      "from": "b-clone",
+      "to": "b-soul",
+      "label": "Профиль"
+    },
+    {
+      "id": "b-clone-skills",
+      "from": "b-clone",
+      "to": "b-skills",
+      "label": "skills/"
+    },
+    {
+      "id": "b-soul-session",
+      "from": "b-soul",
+      "to": "b-session",
+      "label": "Правила"
+    },
+    {
+      "id": "b-skills-session",
+      "from": "b-skills",
+      "to": "b-session",
+      "label": "Навыки"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Обновление клона",
+      "items": [
+        "Клонируйте репозиторий на каждую машину. Для обновления выполняйте git pull в каждом клоне.",
+        "Расписание можно настроить самостоятельно. Шаблон не запускает синхронизацию."
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Правила профиля",
+      "items": [
+        "Соберите файлы SOUL из общих правил и инструкций ролей. В этом примере вы сохраняете их в framework/profile-runtime/souls/*.md.",
+        "Для каждого профиля свяжите SOUL.md с его файлом. После изменения исходных правил обновите собранные файлы."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Общие навыки",
+      "items": [
+        "На каждой машине укажите путь к каталогу skills/ своего клона в настройке skills.external_dirs.",
+        "Откройте новую сессию Hermes. Проверьте, какие правила она прочитала и из какого каталога взяла навык."
+      ]
+    }
+  ]
+}

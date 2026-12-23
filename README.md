@@ -1,59 +1,77 @@
-# Как организовать работу команды агентов в Hermes Agent
+English | [Русский](README.ru.md)
 
-Это шаблон для тех, кто хочет поручать задачи разным специалистам и заранее понимать, кто проверит результат. Здесь собраны правила для координатора, описания 15 предметных ролей, пример распределения моделей и общие навыки. Это документация, а не установщик или готовый оркестратор. Профили, доступы и работу маршрутов в своей среде нужно настроить и проверить отдельно.
+# A team workflow for Hermes Agent
 
-## Как проходит задача
+Use this template to decide who handles a task, what counts as done and who checks the result. It includes rules for a coordinator, 15 specialist roles, an example model policy and shared skills. This is documentation, not an installer or a ready-to-run orchestrator. You need to configure profiles and permissions and verify routing in your own environment.
 
-1. **Владелец** описывает нужный результат и границы работы. **Координатор** (`default`) фиксирует, что считать готовым и как это проверить. Для большой задачи требования готовит аналитик.
-2. **Координатор** выбирает специалиста по результату и вызывает `delegate_task` с явным `profile`. В задание входят требования, доступные материалы, ограничения и нужные навыки.
-3. **Автор** выполняет задачу и проверяет не только свою часть, но и то, что зависит от неё. Например, после изменения формата отчёта он проверяет, сможет ли получатель открыть и прочитать файл.
-4. **Приёмка** зависит от риска. Простую работу низкого риска координатор может принять сам после просмотра всех изменений и проверок. Для сложной логики, изменений прав или маршрутов, а также в других случаях из [общих правил, раздел C5](framework/profile-runtime/common.md) обязателен независимый `tester`. Он начинает в новом контексте, проверяет именно представленную версию и не правит её.
-5. **Координатор** проверяет, как части работают вместе, и сообщает владельцу результат и ограничения. Приёмка сама по себе не разрешает публикацию.
+## How a task moves through the team
 
-Вердикт `pass` означает, что все обязательные критерии подтверждены. `changes_required` означает, что доказано нарушение требования, поломка, нарушение прав или отсутствие обязательного подтверждения работы в целевой среде. `blocked` означает, что данных для решения недостаточно и нарушение не доказано.
+1. **The owner** describes the desired outcome and the limits of the work. **The coordinator** (`default`) defines what to check and how. For large tasks, the analyst writes the requirements.
+2. **The coordinator** chooses a specialist by the outcome needed and calls `delegate_task` with an explicit `profile`. The brief includes requirements, available materials, constraints and relevant skills.
+3. **The author** checks both the work and anything that depends on it. For example, after changing a report format, the author verifies that the recipient can still open and read the file.
+4. **Review depends on risk.** The coordinator can accept simple, low-risk work after reviewing the full diff and the checks. Complex logic, changes to permissions or routing, and other cases listed in [section C5 of the shared rules](framework/profile-runtime/common.md) require an independent `tester`. The tester starts in a fresh context on a different model from the author and reviews the exact submitted version without editing it.
+5. **The coordinator** checks that the parts work together and reports the result and any limitations to the owner. Acceptance alone does not authorize publication.
 
-## Кому поручить работу
+`pass` means all mandatory criteria are met. `changes_required` means the reviewer has established a missed requirement, a regression, a permissions or safety violation, or a lack of required evidence from the target environment. `blocked` means there is not enough information to decide and no such issue has been proved.
 
-| Роль | Ответственность |
+## Who handles what
+
+| Role | Responsibility |
 | --- | --- |
-| [analyst](framework/profile-runtime/roles/analyst.md) | Формулирует проверяемые требования и критерии приёмки. |
-| [researcher](framework/profile-runtime/roles/researcher.md) | Ищет источники, проверяет факты и сопоставляет выводы. |
-| [architect](framework/profile-runtime/roles/architect.md) | Проектирует систему, интерфейсы между компонентами и среду исполнения. |
-| [software](framework/profile-runtime/roles/software.md) | Реализует изменения и проверяет их работу. |
-| [tester](framework/profile-runtime/roles/tester.md) | Независимо проверяет результат, не исправляя его. |
-| [systems](framework/profile-runtime/roles/systems.md) | Диагностирует устройства и сервисы, выполняет разрешённые операции. |
-| [ai](framework/profile-runtime/roles/ai.md) | Определяет поведение агентов, правила, навыки и маршруты. |
-| [archivist](framework/profile-runtime/roles/archivist.md) | Организует базу знаний, указатели и связи между записями. |
-| [editor](framework/profile-runtime/roles/editor.md) | Готовит документы и тексты презентаций. |
-| [visual](framework/profile-runtime/roles/visual.md) | Создаёт иллюстрации, видео, визуальное оформление интерфейсов и слайдов. |
-| [ux](framework/profile-runtime/roles/ux.md) | Проверяет путь пользователя, состояния интерфейса и понятность текстов. |
-| [game](framework/profile-runtime/roles/game.md) | Проектирует игровые правила, содержание и баланс. |
-| [finance](framework/profile-runtime/roles/finance.md) | Строит финансовые модели в Excel и сверяет расчёты. |
-| [shopping](framework/profile-runtime/roles/shopping.md) | Сравнивает товары и цены по открытым источникам без оформления заказа. |
-| [three-d](framework/profile-runtime/roles/three-d.md) | Создаёт и проверяет художественные и инженерные 3D-модели. |
+| [analyst](framework/profile-runtime/roles/analyst.md) | Defines testable requirements and acceptance criteria. |
+| [researcher](framework/profile-runtime/roles/researcher.md) | Finds sources, checks facts and compares findings. |
+| [architect](framework/profile-runtime/roles/architect.md) | Designs the system, component interfaces and runtime environment. |
+| [software](framework/profile-runtime/roles/software.md) | Implements changes and checks that they work. |
+| [tester](framework/profile-runtime/roles/tester.md) | Independently reviews the result without editing it. |
+| [systems](framework/profile-runtime/roles/systems.md) | Diagnoses device and service issues and performs authorized operations. |
+| [ai](framework/profile-runtime/roles/ai.md) | Defines agent behavior, rules, skills and routing. |
+| [archivist](framework/profile-runtime/roles/archivist.md) | Organizes the knowledge base, indexes and links between notes. |
+| [editor](framework/profile-runtime/roles/editor.md) | Writes documents and presentation copy. |
+| [visual](framework/profile-runtime/roles/visual.md) | Creates illustrations and videos and designs interfaces and slides. |
+| [ux](framework/profile-runtime/roles/ux.md) | Reviews user journeys, interface states and the clarity of interface copy. |
+| [game](framework/profile-runtime/roles/game.md) | Designs game rules, content and balance. |
+| [finance](framework/profile-runtime/roles/finance.md) | Builds financial models in Excel and checks calculations. |
+| [shopping](framework/profile-runtime/roles/shopping.md) | Compares products and prices using public sources without placing orders. |
+| [three-d](framework/profile-runtime/roles/three-d.md) | Creates and validates artistic and engineering 3D models. |
 
-[Правила координатора](framework/profile-runtime/default.md) описывают распределение работы. [Границы полномочий](framework/profile-runtime/scope.md), [правила выбора профиля](framework/profile-runtime/routing.md) и [каталог профилей](framework/profile-runtime/catalogue-descriptions.json) помогают отличить предметную роль от конкретного исполнителя.
+The [coordinator rules](framework/profile-runtime/default.md) explain how to assign work. See the [limits of authority](framework/profile-runtime/scope.md), [routing rules](framework/profile-runtime/routing.md) and [profile catalog](framework/profile-runtime/catalogue-descriptions.json) for how roles map to individual profiles.
 
-## Зачем нужна политика моделей
+## Why use a model policy?
 
-[MODEL_POLICY.md](framework/MODEL_POLICY.md) — наш рабочий пример, а не обязательный набор моделей. Это единственный источник назначений в шаблоне: модель можно заменить в одном месте, не переписывая обязанности специалиста. Сам файл не меняет настройки Hermes.
+[MODEL_POLICY.md](framework/MODEL_POLICY.md) is an example to adapt, not a required set of models. It is the template’s single source for model assignments. You can change a model in one place without rewriting the specialist’s responsibilities. The file itself does not configure Hermes.
 
-В блоке JSON у каждой роли один базовый маршрут в `role_overrides`. Только роли из `hard_roles` получают дополнительный профиль по `tiers.hard`. В примере это одна роль: `software` работает по готовому заданию с известной областью правки и заданными проверками, а `software-hard` берёт сложную реализацию. Это два профиля разработчика, а не две роли и не автоматическое переключение при сбое.
+In the JSON block, each role has one base route in `role_overrides`. Only roles in `hard_roles` get an additional profile from `tiers.hard`. In this example, `software` handles a complete specification with a known edit area and predefined checks. `software-hard` handles complex implementation. These are two profiles for one role, not two roles or a failover mechanism.
 
-Если маршрут недоступен, координатор останавливает передачу задачи. Автоматической подмены модели, провайдера или профиля (fallback) правила не допускают. Для независимой приёмки нужно подтвердить, что идентификаторы моделей автора и проверяющего различаются. Другая настройка `effort` той же модели даёт второе мнение, но не независимую проверку.
+If a route is unavailable, the coordinator stops dispatch. The rules prohibit automatic fallback to another model, provider or profile. For independent review, verify that the author and reviewer actually used different model IDs. Changing `effort` on the same model gives a second opinion, not an independent review.
 
-Подберите модели, провайдеров, хосты, уровень усилия (`effort`) и права под свои задачи. Доступность и названия моделей меняются. Сверьте политику с настройками профилей и отдельно проверьте, какая модель фактически ответила. Пример прав не даёт разрешения на действия в вашей среде.
+Choose models, providers, hosts, reasoning effort (`effort`) and permissions to suit your project. Model names and availability change. Compare the policy with your profile settings and check which model actually responded. The example grants no permissions in your environment.
 
-## Что понадобится в Hermes
+## What you need in Hermes
 
-Маршрутизацию `profile_routes` для штатного `delegate_task` предоставляет внешний плагин `advanced-delegation`, а не ядро Hermes. Его нужно подключить отдельно. `model_map` здесь не используется. Эксперты не вызывают других агентов: `delegation.max_spawn_depth=1`, `delegation.orchestrator_enabled=false`. Эти ограничения не изолируют процессы на уровне операционной системы.
+The external `advanced-delegation` plugin supplies the `profile_routes` backend for Hermes Agent’s native `delegate_task`. It is not part of Hermes core and needs separate setup. This workflow does not use `model_map`. Specialists cannot delegate further: `delegation.max_spawn_depth=1`, `delegation.orchestrator_enabled=false`. These limits are not an operating system sandbox.
 
-## Какие навыки добавить
+## Which skills to add
 
-В `skills/` есть стартовый набор, например [проверка цитат](skills/research/citation-verifier/SKILL.md), [совместная работа над документом](skills/productivity/doc-coauthoring/SKILL.md) и [проверка интерфейса в браузере](skills/software-development/browser-verification/SKILL.md).
+The 19 shared skills in `skills/` include [citation verification](skills/research/citation-verifier/SKILL.md), [document coauthoring](skills/productivity/doc-coauthoring/SKILL.md) and [browser verification](skills/software-development/browser-verification/SKILL.md).
 
-Для каждого проекта особенно полезен свой навык в `.claude/skills/<имя>/SKILL.md`. Запишите в него команды запуска и проверки, расположение данных и известные ловушки. Например, укажите, как отличить пустую выборку тестов от успешного прогона. Явно передайте навык и правила проекта в задании эксперту: он не наследует `skills.auto_load` и контекстные файлы координатора.
+**Your own project skill is often the most useful one.** In `.claude/skills/<name>/SKILL.md`, record how to run and test the project, where its data lives and which pitfalls to watch for. For example, explain how to distinguish a test run that found no tests from one that passed. Include the skill and project rules explicitly in the brief. A native child agent does not inherit the coordinator’s `skills.auto_load` or context files.
 
-## Лицензия
+## Diagrams
 
-Собственные материалы распространяются по [MIT](LICENSE). Условия сторонних пакетов и источники указаны в [уведомлениях](THIRD_PARTY_NOTICES.md).
+Labels and detail cards are in Russian, as in the original workflow rules. Download each interactive HTML file and open it in a browser. To rebuild the diagrams with Archify, use the editable JSON specifications in `docs/diagrams/*.json`.
+
+**Architecture.** The coordinator assigns work across 15 roles and 16 specialist profiles. The independent tester checks the submitted version without changing it. [Interactive architecture diagram](docs/diagrams/architecture.html)
+
+![Coordinator, specialist profiles and independent review](docs/images/architecture.png)
+
+**Process.** Follow a task from agreement through author checks and review. The verdict determines whether to accept the result, return it for corrections or stop. [Interactive process diagram](docs/diagrams/process.html)
+
+![Task stages, review decisions and returns for corrections](docs/images/process.png)
+
+**Synchronization example.** See how several machines can share one set of rules. The example does not install or run synchronization for you. [Interactive synchronization diagram](docs/diagrams/sync-topology.html)
+
+![Example of sharing workflow rules across machines](docs/images/sync-topology.png)
+
+## License
+
+Original materials are licensed under [MIT](LICENSE). See [third-party notices](THIRD_PARTY_NOTICES.md) for additional terms and sources.

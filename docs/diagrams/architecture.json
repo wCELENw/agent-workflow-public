@@ -1,0 +1,226 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Hermes: принятый ролевой договор",
+    "output": "architecture.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/wCELENw/agent-workflow-public",
+      "revision": "16ef96c9430e9e379fc23876efcbe66801428cd4",
+      "link_mode": "local-only"
+    },
+    "locale": "ru"
+  },
+  "components": [
+    {
+      "id": "owner",
+      "type": "external",
+      "label": "Владелец",
+      "sublabel": "Цель и границы",
+      "pos": [
+        40,
+        230
+      ],
+      "size": [
+        200,
+        72
+      ],
+      "sources": [
+        {
+          "path": "framework/profile-runtime/common.md"
+        }
+      ]
+    },
+    {
+      "id": "coordinator",
+      "type": "backend",
+      "label": "Координатор",
+      "sublabel": "default; явный profile",
+      "pos": [
+        350,
+        230
+      ],
+      "size": [
+        200,
+        72
+      ],
+      "sources": [
+        {
+          "path": "framework/profile-runtime/default.md"
+        }
+      ]
+    },
+    {
+      "id": "experts",
+      "type": "backend",
+      "label": "Экспертные роли",
+      "sublabel": "15 ролей, 16 профилей",
+      "pos": [
+        660,
+        230
+      ],
+      "size": [
+        200,
+        72
+      ],
+      "sources": [
+        {
+          "path": "framework/profile-runtime/routing.md"
+        }
+      ]
+    },
+    {
+      "id": "policy",
+      "type": "security",
+      "label": "MODEL_POLICY",
+      "sublabel": "Назначения моделей",
+      "pos": [
+        350,
+        40
+      ],
+      "size": [
+        200,
+        72
+      ],
+      "sources": [
+        {
+          "path": "framework/MODEL_POLICY.md"
+        }
+      ]
+    },
+    {
+      "id": "acceptance",
+      "type": "security",
+      "label": "Независимая приёмка",
+      "sublabel": "Сложность / риск / права / gate",
+      "pos": [
+        660,
+        430
+      ],
+      "size": [
+        200,
+        72
+      ],
+      "sources": [
+        {
+          "path": "framework/profile-runtime/common.md"
+        }
+      ]
+    },
+    {
+      "id": "integration",
+      "type": "backend",
+      "label": "Интеграция default",
+      "sublabel": "Весь diff и проверки",
+      "pos": [
+        350,
+        430
+      ],
+      "size": [
+        200,
+        72
+      ],
+      "sources": [
+        {
+          "path": "framework/profile-runtime/default.md"
+        }
+      ]
+    },
+    {
+      "id": "outcome",
+      "type": "frontend",
+      "label": "Итог владельцу",
+      "sublabel": "Результат и ограничения",
+      "pos": [
+        40,
+        430
+      ],
+      "size": [
+        200,
+        72
+      ],
+      "sources": [
+        {
+          "path": "framework/profile-runtime/default.md"
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "request",
+      "from": "owner",
+      "to": "coordinator",
+      "label": "Запрос"
+    },
+    {
+      "id": "dispatch",
+      "from": "coordinator",
+      "to": "experts",
+      "label": "Бриф"
+    },
+    {
+      "id": "assignment",
+      "from": "policy",
+      "to": "coordinator",
+      "label": "Назначения"
+    },
+    {
+      "id": "review",
+      "from": "experts",
+      "to": "acceptance",
+      "label": "По условиям"
+    },
+    {
+      "id": "verdict",
+      "from": "acceptance",
+      "to": "integration",
+      "label": "Только pass"
+    },
+    {
+      "id": "delivery",
+      "from": "integration",
+      "to": "outcome",
+      "label": "Проверено"
+    },
+    {
+      "id": "without-independent-gate",
+      "from": "experts",
+      "to": "integration",
+      "label": "Без Tester",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "15 ролей, 16 экспертных профилей",
+      "items": [
+        "researcher, analyst, software, architect, tester, systems",
+        "ai, archivist, editor, visual, ux, game, three-d, finance, shopping",
+        "software выполняет готовое ТЗ с известной зоной правки и заданными проверками. Сложную реализацию ведёт software-hard.",
+        "Сверка двух профилей Software не заменяет независимую приёмку."
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Контроль результата",
+      "items": [
+        "Каждый эксперт выполняет авторские проверки.",
+        "Свежий tester на другой модели обязателен при сложной логике, среднем или высоком риске, изменении прав, защиты, секретов или маршрутов, необратимых операциях и спорном слиянии.",
+        "Требование проекта или прямой запрос также обязывает провести независимую проверку.",
+        "Простую ограниченную правку низкого риска без обязательной независимой проверки принимает координатор."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Граница доказательств",
+      "items": [
+        "Схема описывает договор, а не реализацию Hermes.",
+        "На каждую задачу координатор вызывает нового исполнителя. Эксперт не делегирует. Автоматической замены маршрута нет.",
+        "Схема не доказывает установку и инструментальную готовность."
+      ]
+    }
+  ]
+}
