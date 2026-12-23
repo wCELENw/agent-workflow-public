@@ -4,6 +4,12 @@ English | [Русский](README.ru.md)
 
 Use this template to decide who handles a task, what counts as done and who checks the result. It includes rules for a coordinator, 15 specialist roles, an example model policy and shared skills. This is documentation, not an installer or a ready-to-run orchestrator. You need to configure profiles and permissions and verify routing in your own environment.
 
+## Video preview
+
+https://github.com/user-attachments/assets/039b1a19-7102-4cb4-8c0e-083f6fd481d0
+
+A 72-second overview with Russian titles and music, no voice-over. It was recorded on 15 December 2026 and shows an earlier revision of the template: 13 roles and 15 profiles. The current template has 15 roles and 16 profiles, listed below.
+
 ## How a task moves through the team
 
 1. **The owner** describes the desired outcome and the limits of the work. **The coordinator** (`default`) defines what to check and how. For large tasks, the analyst writes the requirements.
