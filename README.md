@@ -6,9 +6,9 @@ Use this template to decide who handles a task, what counts as done and who chec
 
 ## Video preview
 
-https://github.com/user-attachments/assets/039b1a19-7102-4cb4-8c0e-083f6fd481d0
+https://github.com/user-attachments/assets/ba97823c-eb9b-4025-a5e6-21d3cd2c7c2b
 
-A 72-second overview with Russian titles and music, no voice-over. It was recorded on 15 December 2026 and shows an earlier revision of the template: 13 roles and 15 profiles. The current template has 15 roles and 16 profiles, listed below.
+A 96-second overview with Russian titles and music, no voice-over. It was recorded on 24 December 2026. Two synthetic examples marked «пример» show why a team can do better than one generalist agent: a coordinator assigns the work to specialists so you don’t have to manage them yourself. The workflow offers 15 roles and 16 expert profiles.
 
 ## How a task moves through the team
 
